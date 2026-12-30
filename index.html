@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EWS Farmasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background-color: #FAFAFA;
+      color: #18181B;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D8;
+      border-radius: 3px;
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+      }
+      .print-doc {
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FAFAFA] text-[#18181B] antialiased">
+
+  <!-- Overlay Mobile -->
+  <div id="mobile-overlay" onclick="toggleSidebar(false)" class="no-print fixed inset-0 bg-black/25 z-30 hidden lg:hidden"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="no-print fixed lg:sticky top-0 left-0 z-40 h-screen w-52 bg-white border-r border-zinc-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-150 shrink-0">
+      <div class="h-14 px-4 border-b border-zinc-200 flex items-center justify-between">
+        <span class="text-sm font-semibold tracking-tight text-zinc-900">EWS Farmasi</span>
+        <button onclick="toggleSidebar(false)" class="lg:hidden text-zinc-500 hover:text-zinc-900 p-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 p-2.5 space-y-0.5 overflow-y-auto">
+        <button data-nav="dashboard" onclick="switchView('dashboard')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dasbor</span>
+        </button>
+
+        <button data-nav="lplpo" onclick="switchView('lplpo')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span>Data LPLPO</span>
+        </button>
+
+        <button data-nav="prediksi" onclick="switchView('prediksi')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span>Prediksi</span>
+        </button>
+
+        <button data-nav="kontrol" onclick="switchView('kontrol')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>Kontrol Stok</span>
+        </button>
+
+        <button data-nav="usulan" onclick="switchView('usulan')" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-md text-[13px] transition">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+              <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            </svg>
+            <span>Usulan Pengadaan</span>
+          </span>
+          <span id="sidebar-usulan-badge" class="tabular-nums text-[11px] font-medium px-1.5 py-0.5 rounded bg-red-50 text-red-700">3</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div id="main-content" class="flex-1 flex flex-col min-w-0">
+      <!-- Header -->
+      <header class="no-print sticky top-0 z-20 h-14 bg-white border-b border-zinc-200 px-4 sm:px-6 flex items-center gap-3">
+        <button onclick="toggleSidebar(true)" class="lg:hidden p-1.5 -ml-1.5 rounded-md text-zinc-600 hover:bg-zinc-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 id="page-title" class="text-sm sm:text-base font-semibold text-zinc-900 truncate">Dasbor</h1>
+      </header>
+
+      <!-- Container View -->
+      <main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-5">
+
+        <!-- =============================================================== -->
+        <!-- VIEW 1: DASBOR                                                  -->
+        <!-- =============================================================== -->
+        <section id="view-dashboard" class="space-y-5">
+          <!-- Ringkasan Angka -->
+          <div class="bg-white border border-zinc-200 rounded-lg grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200">
+            <div class="px-4 py-3.5">
+              <div class="text-xs text-zinc-500">Total Obat</div>
+              <div class="text-xl font-semibold text-zinc-900 tabular-nums mt-0.5" id="kpi-total">5</div>
+            </div>
+            <div class="px-4 py-3.5">
+              <div class="text-xs text-zinc-500">Aman</div>
+              <div class="text-xl font-semibold text-emerald-700 tabular-nums mt-0.5" id="kpi-aman">2</div>
+            </div>
+            <div class="px-4 py-3.5">
+              <div class="text-xs text-zinc-500">Waspada</div>
+              <div class="text-xl font-semibold text-amber-700 tabular-nums mt-0.5" id="kpi-waspada">2</div>
+            </div>
+            <div class="px-4 py-3.5">
+              <div class="text-xs text-zinc-500">Kritis</div>
+              <div class="text-xl font-semibold text-red-700 tabular-nums mt-0.5" id="kpi-kritis">1</div>
+            </div>
+          </div>
+
+          <!-- Filter Obat & Lead Time -->
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="dash-drug-select" onchange="selectDrug(this.value)" aria-label="Pilih Obat" class="text-xs sm:text-sm font-medium text-zinc-900 bg-white border border-zinc-200 rounded-md px-3 py-1.5 focus:outline-none focus:border-teal-700"></select>
+            <div class="flex items-center gap-1.5 text-xs text-zinc-600">
+              <label for="dash-lt-input">Lead time</label>
+              <input id="dash-lt-input" type="number" step="0.25" min="0.25" max="3" value="1" oninput="updateLeadTimeSelected(this.value)" class="tabular-nums w-16 text-xs sm:text-sm text-zinc-900 bg-white border border-zinc-200 rounded-md px-2 py-1 focus:outline-none focus:border-teal-700" />
+              <span>bln</span>
+            </div>
+          </div>
+
+          <!-- Grafik & Rekomendasi -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Grafik -->
+            <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-lg p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <h2 class="text-sm font-medium text-zinc-900 mb-3">Tren Pemakaian &amp; Prediksi</h2>
+                <div class="relative h-[220px] w-full">
+                  <canvas id="trendChart"></canvas>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-3.5 border-t border-zinc-100">
+                <div>
+                  <div class="text-[11px] text-zinc-500">Stok Akhir</div>
+                  <div class="text-sm font-semibold text-zinc-900 tabular-nums mt-0.5" id="stat-stok-akhir">2.000</div>
+                </div>
+                <div>
+                  <div class="text-[11px] text-zinc-500">Prediksi</div>
+                  <div class="text-sm font-semibold text-teal-700 tabular-nums mt-0.5" id="stat-prediksi">2.800</div>
+                </div>
+                <div>
+                  <div class="text-[11px] text-zinc-500">Safety Stock</div>
+                  <div class="text-sm font-semibold text-amber-700 tabular-nums mt-0.5" id="stat-ss">500</div>
+                </div>
+                <div>
+                  <div class="text-[11px] text-zinc-500">ROP</div>
+                  <div class="text-sm font-semibold text-red-700 tabular-nums mt-0.5" id="stat-rop">3.300</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Rekomendasi -->
+            <div class="lg:col-span-5 bg-white border border-zinc-200 rounded-lg p-4 sm:p-5 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm font-medium text-zinc-900">Rekomendasi</h2>
+                  <span id="ai-status-badge"></span>
+                </div>
+
+                <div class="pb-3.5 border-b border-zinc-100">
+                  <div class="text-xs text-zinc-500">Saran Kuota Order</div>
+                  <div class="text-xl font-semibold text-zinc-900 tabular-nums mt-0.5">
+                    <span id="ai-kuota">1.300</span>
+                    <span id="ai-satuan" class="text-xs font-normal text-zinc-500">tablet</span>
+                  </div>
+                </div>
+
+                <ul id="ai-narrative" class="space-y-2 text-xs leading-relaxed text-zinc-600 list-disc pl-4"></ul>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-zinc-100">
+                <button onclick="switchView('usulan')" class="w-full text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 px-3 py-1.5 rounded-md transition">
+                  Usulan Pengadaan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Daftar Obat -->
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+            <div class="px-4 py-3 border-b border-zinc-200">
+              <h2 class="text-sm font-medium text-zinc-900">Daftar Obat</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                <thead>
+                  <tr class="bg-zinc-50 text-zinc-500 border-b border-zinc-200 text-[11px] uppercase tracking-wide">
+                    <th class="px-4 py-2.5 font-medium">Kode</th>
+                    <th class="px-4 py-2.5 font-medium">Nama Obat</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Stok Akhir</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Prediksi</th>
+                    <th class="px-4 py-2.5 font-medium text-right">ROP</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Saran Order</th>
+                    <th class="px-4 py-2.5 font-medium text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-quick-table" class="divide-y divide-zinc-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 2: DATA LPLPO                                              -->
+        <!-- =============================================================== -->
+        <section id="view-lplpo" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-zinc-500" id="lplpo-status-text">5 item termuat &middot; data valid</div>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer text-xs font-medium text-zinc-700 bg-white hover:bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-md transition">
+                <span>Unggah CSV / Excel</span>
+                <input type="file" accept=".csv,.xlsx,.xls" class="hidden" onchange="simulateLplpoReload()" />
+              </label>
+              <button onclick="simulateLplpoReload()" class="text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 px-3 py-1.5 rounded-md transition">
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+            <div class="px-4 py-3 border-b border-zinc-200">
+              <h2 class="text-sm font-medium text-zinc-900">LPLPO Desember 2025</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                <thead>
+                  <tr class="bg-zinc-50 text-zinc-500 border-b border-zinc-200 text-[11px] uppercase tracking-wide">
+                    <th class="px-4 py-2.5 font-medium">Kode</th>
+                    <th class="px-4 py-2.5 font-medium">Nama Obat</th>
+                    <th class="px-4 py-2.5 font-medium">Satuan</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Stok Awal</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Penerimaan</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Pemakaian</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Stok Akhir</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Permintaan</th>
+                  </tr>
+                </thead>
+                <tbody id="lplpo-table" class="divide-y divide-zinc-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 3: PREDIKSI                                                -->
+        <!-- =============================================================== -->
+        <section id="view-prediksi" class="hidden space-y-5">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-sm font-medium text-zinc-900">Evaluasi Model</h2>
+            <div class="flex items-center gap-2">
+              <button onclick="openJsonModal()" class="text-xs font-medium text-zinc-700 bg-white hover:bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-md transition">
+                Lihat JSON
+              </button>
+              <button id="btn-run-ml" onclick="simulateRunPrediction()" class="text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 px-3 py-1.5 rounded-md transition">
+                <span id="btn-run-ml-text">Jalankan Prediksi</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-zinc-50 text-zinc-500 border-b border-zinc-200 text-[11px] uppercase tracking-wide">
+                    <th class="px-4 py-2.5 font-medium">Nama Obat</th>
+                    <th class="px-4 py-2.5 font-medium">Model</th>
+                    <th class="px-4 py-2.5 font-medium text-right">MAE</th>
+                    <th class="px-4 py-2.5 font-medium text-right">RMSE</th>
+                    <th class="px-4 py-2.5 font-medium text-right">MAPE</th>
+                    <th class="px-4 py-2.5 font-medium text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ml-metrics-table" class="divide-y divide-zinc-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white border border-zinc-200 rounded-lg p-4 sm:p-5">
+            <h3 class="text-sm font-medium text-zinc-900 mb-3">Perbandingan MAPE (%)</h3>
+            <div class="relative h-[240px] w-full">
+              <canvas id="mapeBarChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 4: KONTROL STOK                                            -->
+        <!-- =============================================================== -->
+        <section id="view-kontrol" class="hidden space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="text-xs text-zinc-500">Service level 95% (Z = 1,65)</div>
+            <button onclick="resetDefaultSimulation()" class="text-xs font-medium text-zinc-700 bg-white hover:bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-md transition">
+              Reset
+            </button>
+          </div>
+
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                <thead>
+                  <tr class="bg-zinc-50 text-zinc-500 border-b border-zinc-200 text-[11px] uppercase tracking-wide">
+                    <th class="px-4 py-2.5 font-medium">Nama Obat</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Prediksi</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Stok Akhir</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Lead Time (bln)</th>
+                    <th class="px-4 py-2.5 font-medium text-right">SS</th>
+                    <th class="px-4 py-2.5 font-medium text-right">ROP</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Kuota</th>
+                    <th class="px-4 py-2.5 font-medium text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="kontrol-table" class="divide-y divide-zinc-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 5: USULAN PENGADAAN                                        -->
+        <!-- =============================================================== -->
+        <section id="view-usulan" class="hidden space-y-4">
+          <div class="no-print flex items-center justify-end gap-2">
+            <button onclick="exportUsulanCSV()" class="text-xs font-medium text-zinc-700 bg-white hover:bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-md transition">
+              Ekspor CSV
+            </button>
+            <button onclick="window.print()" class="text-xs font-medium text-white bg-teal-700 hover:bg-teal-800 px-3 py-1.5 rounded-md transition">
+              Cetak
+            </button>
+          </div>
+
+          <div class="print-doc bg-white border border-zinc-200 rounded-lg p-6 sm:p-8">
+            <div class="border-b border-zinc-300 pb-3 mb-5">
+              <h2 class="text-base font-semibold text-zinc-900">Usulan Pengadaan Obat</h2>
+              <div class="text-xs text-zinc-500 mt-0.5">Januari 2026</div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-[13px] border border-zinc-200">
+                <thead>
+                  <tr class="bg-zinc-50 text-zinc-700 border-b border-zinc-200 text-[11px] uppercase tracking-wide">
+                    <th class="px-3 py-2.5 font-medium border-r border-zinc-200 text-center w-10">No</th>
+                    <th class="px-3 py-2.5 font-medium border-r border-zinc-200">Kode</th>
+                    <th class="px-3 py-2.5 font-medium border-r border-zinc-200">Nama Obat</th>
+                    <th class="px-3 py-2.5 font-medium border-r border-zinc-200 text-right">Sisa Stok</th>
+                    <th class="px-3 py-2.5 font-medium border-r border-zinc-200 text-right">ROP</th>
+                    <th class="px-3 py-2.5 font-medium border-r border-zinc-200 text-center">Status</th>
+                    <th class="px-3 py-2.5 font-medium text-right">Kuota</th>
+                  </tr>
+                </thead>
+                <tbody id="usulan-table" class="divide-y divide-zinc-200"></tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 mt-12 pt-4 text-xs text-zinc-800">
+              <div class="text-center">
+                <div>Mengetahui,</div>
+                <div class="font-medium mt-0.5">Kepala Puskesmas</div>
+                <div class="h-16"></div>
+                <div class="underline underline-offset-4">( .................................... )</div>
+              </div>
+              <div class="text-center">
+                <div>Penanggung Jawab Farmasi</div>
+                <div class="h-[76px]"></div>
+                <div class="underline underline-offset-4">( .................................... )</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal JSON -->
+  <div id="json-modal" onclick="if(event.target === this) closeJsonModal()" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/30">
+    <div class="bg-white rounded-lg border border-zinc-200 max-w-lg w-full max-h-[80vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-zinc-200 flex items-center justify-between">
+        <h3 class="text-sm font-medium text-zinc-900">Payload JSON</h3>
+        <div class="flex items-center gap-2">
+          <button onclick="copyJsonPayload()" class="text-xs font-medium text-teal-700 hover:text-teal-800 px-2 py-1 rounded hover:bg-zinc-100">Salin</button>
+          <button onclick="closeJsonModal()" class="p-1 text-zinc-500 hover:text-zinc-900">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 overflow-y-auto">
+        <pre id="modal-json-content" class="bg-zinc-900 text-zinc-100 rounded-md p-3.5 overflow-x-auto font-mono text-xs leading-relaxed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print fixed bottom-4 right-4 z-50 hidden items-center bg-zinc-900 text-white text-xs px-3.5 py-2 rounded-md">
+    <span id="toast-message">Berhasil</span>
+  </div>
+
+  <script>
+    const Z_SCORE = 1.65;
+    const MONTHS_LABELS = ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des', 'Jan (Pred)'];
+
+    const INITIAL_DRUGS = [
+      {
+        id: 'parasetamol',
+        kode: 'OBT-001',
+        nama: 'Parasetamol 500mg tablet',
+        satuan: 'tablet',
+        stok_awal: 18000,
+        penerimaan: 0,
+        pemakaian: 6000,
+        stok_akhir: 12000,
+        permintaan_lplpo: 0,
+        histori: [5250, 5400, 5580, 5720, 5860, 6000],
+        y_pred: 6300,
+        sigma_d: 750,
+        lt: 1.0,
+        evaluasi: {
+          rf: { mae: 340, rmse: 432, mape: 7.2 },
+          xgb: { mae: 365, rmse: 460, mape: 7.9 },
+          arima: { mae: 510, rmse: 615, mape: 10.6 },
+        },
+        model_terbaik: 'Random Forest Regressor',
+        mape_terbaik: 7.2,
+      },
+      {
+        id: 'amoksisilin',
+        kode: 'OBT-002',
+        nama: 'Amoksisilin 500mg tablet',
+        satuan: 'tablet',
+        stok_awal: 10000,
+        penerimaan: 0,
+        pemakaian: 4500,
+        stok_akhir: 5500,
+        permintaan_lplpo: 2500,
+        histori: [3700, 3920, 4050, 4240, 4380, 4500],
+        y_pred: 5200,
+        sigma_d: 650,
+        lt: 1.0,
+        evaluasi: {
+          rf: { mae: 340, rmse: 420, mape: 9.5 },
+          xgb: { mae: 298, rmse: 368, mape: 8.1 },
+          arima: { mae: 445, rmse: 554, mape: 12.4 },
+        },
+        model_terbaik: 'XGBoost Regressor',
+        mape_terbaik: 8.1,
+      },
+      {
+        id: 'cetirizine',
+        kode: 'OBT-003',
+        nama: 'Cetirizine 10mg tablet',
+        satuan: 'tablet',
+        stok_awal: 4500,
+        penerimaan: 0,
+        pemakaian: 2500,
+        stok_akhir: 2000,
+        permintaan_lplpo: 2500,
+        histori: [1860, 1980, 2120, 2250, 2380, 2500],
+        y_pred: 2800,
+        sigma_d: 303.03,
+        lt: 1.0,
+        evaluasi: {
+          rf: { mae: 184, rmse: 229, mape: 9.8 },
+          xgb: { mae: 155, rmse: 192, mape: 8.4 },
+          arima: { mae: 248, rmse: 304, mape: 12.9 },
+        },
+        model_terbaik: 'XGBoost Regressor',
+        mape_terbaik: 8.4,
+      },
+      {
+        id: 'antasida',
+        kode: 'OBT-004',
+        nama: 'Antasida DOEN tablet',
+        satuan: 'tablet',
+        stok_awal: 3600,
+        penerimaan: 0,
+        pemakaian: 1500,
+        stok_akhir: 2100,
+        permintaan_lplpo: 800,
+        histori: [1390, 1415, 1440, 1465, 1485, 1500],
+        y_pred: 1600,
+        sigma_d: 200,
+        lt: 1.0,
+        evaluasi: {
+          rf: { mae: 104, rmse: 131, mape: 7.4 },
+          xgb: { mae: 110, rmse: 139, mape: 7.8 },
+          arima: { mae: 96, rmse: 120, mape: 6.9 },
+        },
+        model_terbaik: 'ARIMA',
+        mape_terbaik: 6.9,
+      },
+      {
+        id: 'gg',
+        kode: 'OBT-005',
+        nama: 'Guaiafenesin / GG 100mg tablet',
+        satuan: 'tablet',
+        stok_awal: 3500,
+        penerimaan: 0,
+        pemakaian: 1400,
+        stok_akhir: 2100,
+        permintaan_lplpo: 600,
+        histori: [1040, 1120, 1230, 1290, 1350, 1400],
+        y_pred: 2000,
+        sigma_d: 250,
+        lt: 1.0,
+        evaluasi: {
+          rf: { mae: 145, rmse: 180, mape: 11.2 },
+          xgb: { mae: 128, rmse: 160, mape: 9.7 },
+          arima: { mae: 208, rmse: 260, mape: 15.8 },
+        },
+        model_terbaik: 'XGBoost Regressor',
+        mape_terbaik: 9.7,
+      },
+    ];
+
+    let drugs = JSON.parse(JSON.stringify(INITIAL_DRUGS));
+    let selectedDrugId = 'cetirizine';
+    let currentView = 'dashboard';
+    let trendChart = null;
+    let mapeChart = null;
+
+    function fmt(num) {
+      return Math.round(num).toLocaleString('id-ID');
+    }
+    function fmtDec(num) {
+      return Number(num).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function calcMetrics(d) {
+      const lt = Math.max(0.25, Math.min(3, parseFloat(d.lt) || 1));
+      const ss = Math.round(Z_SCORE * d.sigma_d * Math.sqrt(lt));
+      const rop = Math.round((d.y_pred * lt) + ss);
+      let status = 'AMAN';
+      if (d.stok_akhir < 0.8 * rop) {
+        status = 'KRITIS';
+      } else if (d.stok_akhir <= rop) {
+        status = 'WASPADA';
+      }
+      const kuota = status === 'AMAN' ? 0 : Math.max(0, Math.round(d.y_pred + ss - d.stok_akhir));
+      return { lt, ss, rop, status, kuota };
+    }
+
+    function statusBadgeHtml(status, idAttr = '') {
+      const styles = {
+        AMAN: 'bg-emerald-50 text-emerald-700',
+        WASPADA: 'bg-amber-50 text-amber-700',
+        KRITIS: 'bg-red-50 text-red-700',
+      };
+      const idStr = idAttr ? `id="${idAttr}"` : '';
+      return `<span ${idStr} class="inline-block px-2 py-0.5 rounded text-[11px] font-medium ${styles[status]}">${status}</span>`;
+    }
+
+    function buildPayloadJson(d, m) {
+      return {
+        nama_obat: d.nama,
+        model_terbaik: d.model_terbaik,
+        mape_persen: d.mape_terbaik,
+        lead_time_bulan: m.lt,
+        prediksi_pemakaian: d.y_pred,
+        stok_akhir: d.stok_akhir,
+        safety_stock: m.ss,
+        reorder_point: m.rop,
+        status_stok: m.status,
+        kuota_pengadaan: m.kuota,
+      };
+    }
+
+    const VIEW_TITLES = {
+      dashboard: 'Dasbor',
+      lplpo: 'Data LPLPO',
+      prediksi: 'Prediksi',
+      kontrol: 'Kontrol Stok',
+      usulan: 'Usulan Pengadaan',
+    };
+
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      document.getElementById('page-title').textContent = VIEW_TITLES[viewName];
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === viewName;
+        const base = btn.dataset.nav === 'usulan'
+          ? 'nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-md text-[13px] transition'
+          : 'nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] transition';
+        btn.className = isActive
+          ? `${base} bg-zinc-100 text-zinc-900 font-medium`
+          : `${base} text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900`;
+      });
+
+      toggleSidebar(false);
+      if (viewName === 'prediksi') setTimeout(renderMapeChart, 50);
+      if (viewName === 'dashboard') setTimeout(renderTrendChart, 50);
+    }
+
+    function toggleSidebar(show) {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('mobile-overlay');
+      if (show) {
+        sb.classList.remove('-translate-x-full');
+        ov.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        ov.classList.add('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function populateSelect() {
+      const sel = document.getElementById('dash-drug-select');
+      sel.innerHTML = drugs
+        .map(d => `<option value="${d.id}" ${d.id === selectedDrugId ? 'selected' : ''}>${d.nama}</option>`)
+        .join('');
+    }
+
+    function selectDrug(id) {
+      selectedDrugId = id;
+      renderAll();
+    }
+
+    function updateLeadTimeSelected(val) {
+      const d = drugs.find(x => x.id === selectedDrugId);
+      if (!d) return;
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= 0.25 && num <= 3) {
+        d.lt = num;
+        renderAll(false);
+      }
+    }
+
+    function updateDrugField(id, field, val) {
+      const d = drugs.find(x => x.id === id);
+      if (!d) return;
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (field === 'stok_akhir') d.stok_akhir = Math.max(0, Math.round(num));
+      if (field === 'lt') d.lt = Math.max(0.25, Math.min(3, num));
+      renderAll(false);
+    }
+
+    function resetDefaultSimulation() {
+      drugs = JSON.parse(JSON.stringify(INITIAL_DRUGS));
+      renderAll();
+      showToast('Nilai dikembalikan ke awal.');
+    }
+
+    function renderAll(rebuildSelect = true) {
+      if (rebuildSelect) populateSelect();
+
+      let cAman = 0, cWaspada = 0, cKritis = 0;
+      drugs.forEach(d => {
+        const m = calcMetrics(d);
+        if (m.status === 'AMAN') cAman++;
+        else if (m.status === 'WASPADA') cWaspada++;
+        else cKritis++;
+      });
+      document.getElementById('kpi-total').textContent = drugs.length;
+      document.getElementById('kpi-aman').textContent = cAman;
+      document.getElementById('kpi-waspada').textContent = cWaspada;
+      document.getElementById('kpi-kritis').textContent = cKritis;
+
+      const usulanCount = cWaspada + cKritis;
+      const badgeEl = document.getElementById('sidebar-usulan-badge');
+      badgeEl.textContent = usulanCount;
+      badgeEl.className = usulanCount > 0
+        ? 'tabular-nums text-[11px] font-medium px-1.5 py-0.5 rounded bg-red-50 text-red-700'
+        : 'tabular-nums text-[11px] font-medium px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700';
+
+      const d = drugs.find(x => x.id === selectedDrugId) || drugs[0];
+      const m = calcMetrics(d);
+
+      document.getElementById('dash-drug-select').value = d.id;
+      if (document.activeElement !== document.getElementById('dash-lt-input')) {
+        document.getElementById('dash-lt-input').value = m.lt;
+      }
+
+      document.getElementById('stat-stok-akhir').textContent = fmt(d.stok_akhir);
+      document.getElementById('stat-prediksi').textContent = fmt(d.y_pred);
+      document.getElementById('stat-ss').textContent = fmt(m.ss);
+      document.getElementById('stat-rop').textContent = fmt(m.rop);
+
+      document.getElementById('ai-status-badge').outerHTML = statusBadgeHtml(m.status, 'ai-status-badge');
+      document.getElementById('ai-kuota').textContent = fmt(m.kuota);
+      document.getElementById('ai-satuan').textContent = d.satuan;
+
+      const desPemakaian = d.histori[d.histori.length - 1];
+      const pctChange = Math.abs(((d.y_pred - desPemakaian) / desPemakaian) * 100).toFixed(1).replace('.', ',');
+      const trendWord = d.y_pred >= desPemakaian ? 'naik' : 'turun';
+
+      let actionText = '';
+      if (m.status === 'KRITIS') {
+        actionText = `Ajukan pengadaan segera sebesar <strong class="text-zinc-900 font-medium">${fmt(m.kuota)} ${d.satuan}</strong>.`;
+      } else if (m.status === 'WASPADA') {
+        actionText = `Siapkan permintaan <strong class="text-zinc-900 font-medium">${fmt(m.kuota)} ${d.satuan}</strong> pada siklus berikutnya.`;
+      } else {
+        actionText = `Stok mencukupi, belum perlu pengadaan tambahan.`;
+      }
+
+      document.getElementById('ai-narrative').innerHTML = `
+        <li>Stok akhir <strong class="text-zinc-900 font-medium">${fmt(d.stok_akhir)} ${d.satuan}</strong> terhadap ROP ${fmt(m.rop)} ${d.satuan} (SS ${fmt(m.ss)}).</li>
+        <li>Prediksi <strong class="text-zinc-900 font-medium">${fmt(d.y_pred)} ${d.satuan}</strong>, ${trendWord} ${pctChange}% dari bulan sebelumnya.</li>
+        <li>${actionText}</li>
+      `;
+
+      renderQuickTable();
+      renderLplpoTable();
+      renderMlMetricsTable();
+      renderKontrolTable();
+      renderUsulanTable();
+      renderTrendChart();
+    }
+
+    function renderQuickTable() {
+      const tbody = document.getElementById('dash-quick-table');
+      tbody.innerHTML = drugs
+        .map(d => {
+          const m = calcMetrics(d);
+          const isSel = d.id === selectedDrugId;
+          return `
+            <tr onclick="selectDrug('${d.id}')" class="cursor-pointer transition ${isSel ? 'bg-teal-50/50' : 'hover:bg-zinc-50'}">
+              <td class="px-4 py-2.5 tabular-nums text-zinc-500 text-xs">${d.kode}</td>
+              <td class="px-4 py-2.5 ${isSel ? 'font-semibold text-teal-800' : 'font-medium text-zinc-900'}">${d.nama}</td>
+              <td class="px-4 py-2.5 text-right tabular-nums text-zinc-700">${fmt(d.stok_akhir)}</td>
+              <td class="px-4 py-2.5 text-right tabular-nums text-zinc-700">${fmt(d.y_pred)}</td>
+              <td class="px-4 py-2.5 text-right tabular-nums text-zinc-700">${fmt(m.rop)}</td>
+              <td class="px-4 py-2.5 text-right tabular-nums font-medium ${m.kuota > 0 ? 'text-zinc-900' : 'text-zinc-400'}">${fmt(m.kuota)}</td>
+              <td class="px-4 py-2.5 text-center">${statusBadgeHtml(m.status)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function renderLplpoTable() {
+      const tbody = document.getElementById('lplpo-table');
+      tbody.innerHTML = drugs
+        .map(
+          d => `
+          <tr class="hover:bg-zinc-50">
+            <td class="px-4 py-2.5 tabular-nums text-zinc-500 text-xs">${d.kode}</td>
+            <td class="px-4 py-2.5 font-medium text-zinc-900">${d.nama}</td>
+            <td class="px-4 py-2.5 text-zinc-500">${d.satuan}</td>
+            <td class="px-4 py-2.5 text-right tabular-nums">${fmt(d.stok_awal)}</td>
+            <td class="px-4 py-2.5 text-right tabular-nums">${fmt(d.penerimaan)}</td>
+            <td class="px-4 py-2.5 text-right tabular-nums">${fmt(d.pemakaian)}</td>
+            <td class="px-4 py-2.5 text-right tabular-nums font-medium text-zinc-900">${fmt(d.stok_akhir)}</td>
+            <td class="px-4 py-2.5 text-right tabular-nums">${fmt(d.permintaan_lplpo)}</td>
+          </tr>`
+        )
+        .join('');
+    }
+
+    function renderMlMetricsTable() {
+      const tbody = document.getElementById('ml-metrics-table');
+      const rows = [];
+      drugs.forEach(d => {
+        const models = [
+          { name: 'Random Forest Regressor', ...d.evaluasi.rf },
+          { name: 'XGBoost Regressor', ...d.evaluasi.xgb },
+          { name: 'ARIMA', ...d.evaluasi.arima },
+        ];
+        models.forEach((mod, idx) => {
+          const isBest = mod.name === d.model_terbaik;
+          rows.push(`
+            <tr class="${isBest ? 'bg-teal-50/40' : 'hover:bg-zinc-50'}">
+              ${idx === 0 ? `<td rowspan="3" class="px-4 py-2.5 font-medium text-zinc-900 border-r border-zinc-100 align-middle bg-white">${d.nama}</td>` : ''}
+              <td class="px-4 py-2 ${isBest ? 'font-medium text-teal-800' : 'text-zinc-600'}">${mod.name}</td>
+              <td class="px-4 py-2 text-right tabular-nums text-zinc-700">${fmt(mod.mae)}</td>
+              <td class="px-4 py-2 text-right tabular-nums text-zinc-700">${fmt(mod.rmse)}</td>
+              <td class="px-4 py-2 text-right tabular-nums ${isBest ? 'font-semibold text-teal-800' : 'text-zinc-700'}">${fmtDec(mod.mape)}%</td>
+              <td class="px-4 py-2 text-center">${isBest ? '<span class="text-[11px] font-medium text-teal-700">Terbaik</span>' : '<span class="text-zinc-300">&mdash;</span>'}</td>
+            </tr>
+          `);
+        });
+      });
+      tbody.innerHTML = rows.join('');
+    }
+
+    function renderKontrolTable() {
+      const tbody = document.getElementById('kontrol-table');
+      tbody.innerHTML = drugs
+        .map(d => {
+          const m = calcMetrics(d);
+          return `
+            <tr class="hover:bg-zinc-50">
+              <td class="px-4 py-2.5 font-medium text-zinc-900">${d.nama}</td>
+              <td class="px-4 py-2.5 text-right tabular-nums text-zinc-700">${fmt(d.y_pred)}</td>
+              <td class="px-4 py-2.5 text-right">
+                <input type="number" min="0" step="10" value="${d.stok_akhir}" oninput="updateDrugField('${d.id}', 'stok_akhir', this.value)" class="tabular-nums w-24 text-right text-xs sm:text-[13px] bg-white border border-zinc-200 rounded px-2 py-1 focus:outline-none focus:border-teal-700" />
+              </td>
+              <td class="px-4 py-2.5 text-right">
+                <input type="number" min="0.25" max="3" step="0.25" value="${m.lt}" oninput="updateDrugField('${d.id}', 'lt', this.value)" class="tabular-nums w-16 text-right text-xs sm:text-[13px] bg-white border border-zinc-200 rounded px-2 py-1 focus:outline-none focus:border-teal-700" />
+              </td>
+              <td class="px-4 py-2.5 text-right tabular-nums text-zinc-700">${fmt(m.ss)}</td>
+              <td class="px-4 py-2.5 text-right tabular-nums text-zinc-700">${fmt(m.rop)}</td>
+              <td class="px-4 py-2.5 text-right tabular-nums font-medium text-zinc-900">${fmt(m.kuota)}</td>
+              <td class="px-4 py-2.5 text-center">${statusBadgeHtml(m.status)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function renderUsulanTable() {
+      const tbody = document.getElementById('usulan-table');
+      const items = drugs
+        .map(d => ({ d, m: calcMetrics(d) }))
+        .filter(x => x.m.status === 'WASPADA' || x.m.status === 'KRITIS');
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-6 text-center text-zinc-500 text-xs">Tidak ada usulan pengadaan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items
+        .map(
+          ({ d, m }, i) => `
+          <tr>
+            <td class="px-3 py-2.5 border-r border-zinc-200 text-center tabular-nums text-zinc-500">${i + 1}</td>
+            <td class="px-3 py-2.5 border-r border-zinc-200 tabular-nums text-zinc-500">${d.kode}</td>
+            <td class="px-3 py-2.5 border-r border-zinc-200 font-medium text-zinc-900">${d.nama}</td>
+            <td class="px-3 py-2.5 border-r border-zinc-200 text-right tabular-nums">${fmt(d.stok_akhir)}</td>
+            <td class="px-3 py-2.5 border-r border-zinc-200 text-right tabular-nums">${fmt(m.rop)}</td>
+            <td class="px-3 py-2.5 border-r border-zinc-200 text-center">${statusBadgeHtml(m.status)}</td>
+            <td class="px-3 py-2.5 text-right tabular-nums font-semibold text-zinc-900">${fmt(m.kuota)} ${d.satuan}</td>
+          </tr>`
+        )
+        .join('');
+    }
+
+    function renderTrendChart() {
+      const canvas = document.getElementById('trendChart');
+      if (!canvas) return;
+      const d = drugs.find(x => x.id === selectedDrugId) || drugs[0];
+      const m = calcMetrics(d);
+
+      const histSeries = [...d.histori, null];
+      const predSeries = [null, null, null, null, null, d.histori[5], d.y_pred];
+      const ropSeries = MONTHS_LABELS.map(() => m.rop);
+      const ssSeries = MONTHS_LABELS.map(() => m.ss);
+
+      if (trendChart) trendChart.destroy();
+
+      trendChart = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: MONTHS_LABELS,
+          datasets: [
+            {
+              label: 'Historis',
+              data: histSeries,
+              borderColor: '#0F766E',
+              borderWidth: 2,
+              pointRadius: 3,
+              pointBackgroundColor: '#0F766E',
+              tension: 0.2,
+              fill: false,
+            },
+            {
+              label: 'Prediksi',
+              data: predSeries,
+              borderColor: '#0284C7',
+              borderDash: [5, 4],
+              borderWidth: 2,
+              pointRadius: [0, 0, 0, 0, 0, 2.5, 4],
+              pointBackgroundColor: '#0284C7',
+              tension: 0,
+              fill: false,
+            },
+            {
+              label: 'ROP',
+              data: ropSeries,
+              borderColor: '#DC2626',
+              borderDash: [4, 4],
+              borderWidth: 1.25,
+              pointRadius: 0,
+              fill: false,
+            },
+            {
+              label: 'SS',
+              data: ssSeries,
+              borderColor: '#D97706',
+              borderDash: [2, 3],
+              borderWidth: 1.25,
+              pointRadius: 0,
+              fill: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                boxWidth: 10,
+                boxHeight: 10,
+                font: { family: 'Inter', size: 11 },
+                color: '#52525B',
+              },
+            },
+            tooltip: {
+              backgroundColor: '#18181B',
+              titleFont: { family: 'Inter', size: 12 },
+              bodyFont: { family: 'Inter', size: 11 },
+              padding: 8,
+              callbacks: {
+                label: ctx => ctx.parsed.y !== null ? `${ctx.dataset.label}: ${fmt(ctx.parsed.y)} ${d.satuan}` : null,
+              },
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#F4F4F5' },
+              ticks: {
+                font: { family: 'Inter', size: 11 },
+                color: '#71717A',
+                callback: v => v.toLocaleString('id-ID'),
+              },
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { family: 'Inter', size: 11 },
+                color: '#71717A',
+              },
+            },
+          },
+        },
+      });
+    }
+
+    function renderMapeChart() {
+      const canvas = document.getElementById('mapeBarChart');
+      if (!canvas) return;
+      const labels = drugs.map(d => d.nama.replace(' tablet', ''));
+
+      if (mapeChart) mapeChart.destroy();
+
+      mapeChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Random Forest',
+              data: drugs.map(d => d.evaluasi.rf.mape),
+              backgroundColor: '#0284C7',
+              borderRadius: 3,
+            },
+            {
+              label: 'XGBoost',
+              data: drugs.map(d => d.evaluasi.xgb.mape),
+              backgroundColor: '#0F766E',
+              borderRadius: 3,
+            },
+            {
+              label: 'ARIMA',
+              data: drugs.map(d => d.evaluasi.arima.mape),
+              backgroundColor: '#A1A1AA',
+              borderRadius: 3,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: { boxWidth: 10, font: { family: 'Inter', size: 11 }, color: '#52525B' },
+            },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${fmtDec(ctx.parsed.y)}%`,
+              },
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#F4F4F5' },
+              ticks: {
+                font: { family: 'Inter', size: 11 },
+                color: '#71717A',
+                callback: v => `${v}%`,
+              },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'Inter', size: 11 }, color: '#52525B' },
+            },
+          },
+        },
+      });
+    }
+
+    function openJsonModal() {
+      const d = drugs.find(x => x.id === selectedDrugId) || drugs[0];
+      const m = calcMetrics(d);
+      document.getElementById('modal-json-content').textContent = JSON.stringify(buildPayloadJson(d, m), null, 2);
+      const modal = document.getElementById('json-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeJsonModal() {
+      const modal = document.getElementById('json-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function copyJsonPayload() {
+      const text = document.getElementById('modal-json-content').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast('JSON disalin.')).catch(() => showToast('Gagal menyalin.'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('JSON disalin.');
+        } catch (e) {
+          showToast('Gagal menyalin.');
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function simulateLplpoReload() {
+      showToast('Data LPLPO dimuat (5 item valid).');
+    }
+    function simulateRunPrediction() {
+      const btn = document.getElementById('btn-run-ml');
+      const txt = document.getElementById('btn-run-ml-text');
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+      txt.textContent = 'Memproses...';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+        txt.textContent = 'Jalankan Prediksi';
+        showToast('Prediksi diperbarui.');
+      }, 700);
+    }
+
+    function exportUsulanCSV() {
+      const items = drugs
+        .map(d => ({ d, m: calcMetrics(d) }))
+        .filter(x => x.m.status === 'WASPADA' || x.m.status === 'KRITIS');
+
+      const header = ['No', 'Kode', 'Nama Obat', 'Satuan', 'Sisa Stok', 'ROP', 'Safety Stock', 'Status', 'Kuota Pengadaan'];
+      const lines = [header.join(',')];
+      items.forEach(({ d, m }, idx) => {
+        lines.push([idx + 1, d.kode, `"${d.nama}"`, d.satuan, d.stok_akhir, m.rop, m.ss, m.status, m.kuota].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'usulan_pengadaan_obat.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV diunduh.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      switchView('dashboard');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
